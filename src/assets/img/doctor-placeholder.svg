@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Doctor photo placeholder">
+  <!-- PLACEHOLDER: replace with a real photo of the doctor (with permission), ideally a 480×480 WebP -->
+  <rect width="240" height="240" fill="#F3E5F5"/>
+  <circle cx="120" cy="92" r="42" fill="#C2477F"/>
+  <path d="M40 240 C 44 176, 80 148, 120 148 C 160 148, 196 176, 200 240 Z" fill="#A3185A"/>
+  <path d="M96 156 C 92 186, 104 204, 120 204 C 136 204, 148 186, 144 156" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="208" r="7" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- SEO:START — this block is filled in from site.config.js by scripts/seo.js (build and dev server) -->
+  <title>Sneha Hospital &amp; Maternity Home, Manwat</title>
+  <!-- SEO:END -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without holding up the first paint (system fonts show until they arrive) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="config/site.config.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand focus:shadow-lift" data-i18n="ui.skipToContent"></a>
+
+  <!-- Shown only if JavaScript is off. If the phone number changes, update it here too. -->
+  <noscript>
+    <p class="bg-emergency px-4 py-3 text-center font-semibold text-white">
+      <a href="tel:+919423738150">Please call us on +91 94237 38150 — open 24 hours. / कृपया +91 94237 38150 वर फोन करा — २४ तास सुरू.</a>
+    </p>
+  </noscript>
+
+  <!-- Optional "॥ श्री गणेशाय नमः ॥" line — switched on in site.config.js (settings.showGaneshLine) -->
+  <p id="ganesh-line" class="bg-lavender py-1 text-center font-marathi text-sm font-semibold text-plum" lang="mr" hidden></p>
+
+  <!-- ===================== EMERGENCY STRIP ===================== -->
+  <div id="emergency-strip" class="bg-emergency text-white">
+    <div class="container-site flex items-center gap-2">
+      <a data-link="call" class="flex min-h-[44px] flex-1 items-center justify-center gap-2 py-1.5 text-center text-[0.8rem] font-semibold leading-snug min-[400px]:text-sm sm:text-base">
+        <span data-icon="alert" class="h-5 w-5 shrink-0" aria-hidden="true"></span>
+        <span data-i18n="ui.emergencyStrip.text"></span>
+        <span class="hidden whitespace-nowrap underline underline-offset-2 sm:inline" data-phone-display></span>
+      </a>
+      <button type="button" data-dismiss class="icon-btn -mr-2 text-white/90 hover:bg-white/15" data-i18n-attr="aria-label:ui.buttons.dismiss">
+        <span data-icon="close" class="h-5 w-5"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="site-header" class="site-header">
+    <div class="container-site flex h-16 items-center gap-1.5 sm:h-[4.5rem] sm:gap-2">
+      <a href="#home" class="mr-auto flex min-w-0 items-center gap-2.5">
+        <img src="assets/img/logo-placeholder.svg" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+        <span class="min-w-0">
+          <span class="block max-w-[10.5rem] text-[0.9rem] font-bold leading-tight text-brand sm:max-w-[14rem] sm:text-base" data-i18n="hospital.name"></span>
+          <span class="mt-0.5 hidden rounded-full bg-leaf px-2 text-[11px] font-semibold leading-5 text-plum sm:inline-block">
+            <span lang="mr" data-i18n="ui.badge24h.mr"></span> · <span lang="en" data-i18n="ui.badge24h.en"></span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:block" data-i18n-attr="aria-label:ui.mainNavLabel">
+        <ul data-nav-list="desktop" class="flex items-center gap-0.5 text-[0.95rem]"></ul>
+      </nav>
+
+      <!-- Language: segmented toggle (tablet/desktop) and compact switch (phones) -->
+      <div class="lang-toggle hidden sm:inline-flex" role="group" data-i18n-attr="aria-label:ui.language.toggleLabel">
+        <button type="button" data-lang-btn="en" lang="en" data-i18n="ui.language.en"></button>
+        <button type="button" data-lang-btn="mr" lang="mr" class="font-marathi" data-i18n="ui.language.mr"></button>
+      </div>
+      <button type="button" data-lang-switch class="min-h-[44px] min-w-[44px] shrink-0 rounded-full bg-lavender px-3 font-marathi text-sm font-semibold text-plum sm:hidden"></button>
+
+      <a data-link="call" class="icon-btn hidden bg-brand text-white hover:bg-brand-dark sm:inline-flex xl:hidden" data-i18n-attr="aria-label:ui.buttons.callNow">
+        <span data-icon="phone" class="h-5 w-5"></span>
+      </a>
+      <a data-link="call" class="btn-primary hidden xl:inline-flex">
+        <span data-icon="phone" class="h-4 w-4"></span>
+        <span data-i18n="ui.buttons.callNow"></span>
+      </a>
+
+      <button type="button" id="menu-open" class="icon-btn -mr-1 text-plum hover:bg-blush lg:hidden" aria-controls="mobile-drawer" aria-expanded="false" data-i18n-attr="aria-label:ui.buttons.menuOpen">
+        <span data-icon="menu" class="h-6 w-6"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MOBILE DRAWER ===================== -->
+  <div id="mobile-drawer" class="drawer lg:hidden" data-open="false">
+    <div class="drawer-overlay" data-drawer-close></div>
+    <div class="drawer-panel" data-drawer-panel role="dialog" aria-modal="true" data-i18n-attr="aria-label:ui.menuLabel">
+      <div class="flex items-center justify-between gap-2 border-b border-lavender px-4 py-3">
+        <img src="assets/img/logo-placeholder.svg" alt="" width="40" height="40" class="h-10 w-10">
+        <span class="badge-24h whitespace-nowrap px-2.5 text-[11px]">
+          <span lang="mr" data-i18n="ui.badge24h.mr"></span> · <span lang="en" data-i18n="ui.badge24h.en"></span>
+        </span>
+        <button type="button" class="icon-btn text-plum hover:bg-blush" data-drawer-close data-i18n-attr="aria-label:ui.buttons.menuClose">
+          <span data-icon="close" class="h-6 w-6"></span>
+        </button>
+      </div>
+      <nav class="px-3 py-4" data-i18n-attr="aria-label:ui.mainNavLabel">
+        <ul data-nav-list="drawer" class="space-y-1"></ul>
+      </nav>
+      <div class="mt-auto space-y-3 border-t border-lavender px-4 py-5">
+        <div class="lang-toggle w-full" role="group" data-i18n-attr="aria-label:ui.language.toggleLabel">
+          <button type="button" data-lang-btn="en" lang="en" class="flex-1" data-i18n="ui.language.en"></button>
+          <button type="button" data-lang-btn="mr" lang="mr" class="flex-1 font-marathi" data-i18n="ui.language.mr"></button>
+        </div>
+        <a data-link="call" class="btn-primary w-full">
+          <span data-icon="phone" class="h-5 w-5"></span>
+          <span data-i18n="ui.buttons.callNow"></span>
+        </a>
+        <a data-link="whatsapp" class="btn-whatsapp w-full">
+          <span data-icon="whatsapp" class="h-5 w-5"></span>
+          <span data-i18n="ui.buttons.whatsapp"></span>
+        </a>
+        <p class="text-center text-sm text-plum" data-i18n="hospital.hours.emergency"></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1" class="outline-none">
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero relative overflow-hidden text-white">
+      <img src="assets/img/logo-placeholder.svg" alt="" aria-hidden="true" width="560" height="560"
+           class="hero-watermark -right-28 -top-16 w-[26rem] sm:w-[34rem] lg:-right-16 lg:w-[40rem]">
+
+      <div class="container-site relative grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[1.2fr_0.8fr] md:gap-10 lg:py-20">
+        <div>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge-24h">
+              <span data-icon="clock" class="h-4 w-4"></span>
+              <span lang="mr" data-i18n="ui.badge24h.mr"></span> · <span lang="en" data-i18n="ui.badge24h.en"></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold ring-1 ring-white/35">
+              <span data-icon="heartPulse" class="h-4 w-4"></span>
+              <span data-i18n="ui.hero.badge"></span>
+            </span>
+          </div>
+
+          <h1 class="mt-5 text-[2rem] font-bold leading-tight sm:text-4xl lg:text-5xl" data-i18n="hospital.name"></h1>
+          <p class="mt-3 font-marathi text-xl font-semibold text-blush sm:text-2xl" lang="sa" data-i18n="hospital.tagline.sanskrit"></p>
+          <p class="mt-1 text-sm text-white/90 sm:text-base" data-i18n="hospital.tagline"></p>
+          <p class="mt-4 max-w-xl text-base text-white sm:text-lg" data-i18n="ui.hero.subtitle"></p>
+
+          <div id="hero-cta" class="mt-7 grid gap-3 sm:flex sm:flex-wrap">
+            <a data-link="call" class="btn-light">
+              <span data-icon="phone" class="h-5 w-5"></span>
+              <span data-i18n="ui.buttons.callNow"></span>
+            </a>
+            <a data-link="whatsapp" class="btn-whatsapp">
+              <span data-icon="whatsapp" class="h-5 w-5"></span>
+              <span data-i18n="ui.buttons.whatsapp"></span>
+            </a>
+            <a href="#book" class="btn border-2 border-white/80 text-white hover:bg-white/10">
+              <span data-icon="calendar" class="h-5 w-5"></span>
+              <span data-i18n="ui.buttons.book"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-[15rem] sm:max-w-xs md:max-w-sm">
+          <!-- PLACEHOLDER: hero image — replace assets/img/hero-placeholder.svg with a real photo (with permission) -->
+          <img src="assets/img/hero-placeholder.svg" width="400" height="400" fetchpriority="high"
+               class="h-auto w-full drop-shadow-2xl" data-i18n-attr="alt:ui.hero.imageAlt" alt="">
+          <span class="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-plum shadow-soft" data-i18n="ui.placeholderLabel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTIONS BUILT IN LATER STAGES ===================== -->
+    <!-- TEMPORARY: these empty sections let the nav links and highlighting work. -->
+    <!-- ===================== SERVICES ===================== -->
+    <!-- Soft lavender gradient, like the "उपलब्ध सुविधा" side panel on the letterhead -->
+    <section id="services" class="services-bg py-14 sm:py-20" aria-labelledby="services-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="services-title" class="section-title" data-i18n="ui.sections.services.title"></h2>
+          <p class="mt-3 text-ink/80 sm:text-lg" data-i18n="ui.sections.services.intro"></p>
+        </header>
+        <!-- Cards are built from site.config.js → services -->
+        <ul id="services-grid" class="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" role="list"></ul>
+      </div>
+    </section>
+    <!-- ===================== DOCTORS ===================== -->
+    <section id="doctors" class="py-14 sm:py-20" aria-labelledby="doctors-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="doctors-title" class="section-title" data-i18n="ui.sections.doctors.title"></h2>
+          <p class="mt-3 text-ink/80 sm:text-lg" data-i18n="ui.sections.doctors.intro"></p>
+        </header>
+        <!-- Cards are built from site.config.js → doctors -->
+        <ul id="doctors-list" class="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-2" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== BOOK AN APPOINTMENT ===================== -->
+    <section id="book" class="book-bg py-14 sm:py-20" aria-labelledby="book-title">
+      <div class="container-site grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <div data-reveal>
+          <span class="section-eyebrow ml-0" aria-hidden="true"></span>
+          <h2 id="book-title" class="section-title outline-none" tabindex="-1" data-i18n="ui.sections.book.title"></h2>
+          <p class="mt-3 text-ink/80 sm:text-lg" data-i18n="ui.sections.book.intro"></p>
+
+          <ol class="mt-6 space-y-3" id="booking-steps"></ol>
+
+          <div class="mt-6 hidden rounded-card bg-white/70 p-5 ring-1 ring-brand/10 lg:block">
+            <p class="font-semibold text-plum" data-i18n="booking.callInstead.title"></p>
+            <p class="mt-1 text-sm text-ink/80" data-i18n="booking.callInstead.text"></p>
+            <a data-link="call" class="mt-3 inline-flex min-h-[44px] items-center gap-2 text-lg font-bold text-brand hover:underline">
+              <span data-icon="phone" class="h-5 w-5"></span><span data-phone-display></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- The form is built by js/booking.js from site.config.js → booking -->
+        <form id="booking-form" class="card p-5 sm:p-8" novalidate data-reveal data-hide-fabs></form>
+      </div>
+    </section>
+    <!-- ===================== MATERNITY & CHILD CARE ===================== -->
+    <section id="maternity" class="py-14 sm:py-20" aria-labelledby="maternity-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="maternity-title" class="section-title" data-i18n="ui.sections.maternity.title"></h2>
+          <p class="mt-3 text-ink/80 sm:text-lg" data-i18n="ui.sections.maternity.intro"></p>
+        </header>
+        <ul id="maternity-highlights" class="mt-10 grid gap-5 md:grid-cols-3" role="list"></ul>
+
+        <!-- Vaccination timeline — DOCTOR TO REVIEW (content in site.config.js → vaccination) -->
+        <div class="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <div class="lg:sticky lg:top-28 lg:self-start" data-reveal>
+            <h3 class="flex items-center gap-3 text-2xl font-bold text-plum">
+              <span class="service-icon"><span data-icon="vaccine" class="h-6 w-6"></span></span>
+              <span data-i18n="ui.sections.maternity.timelineTitle"></span>
+            </h3>
+            <p class="mt-3 text-ink/80" data-i18n="ui.sections.maternity.timelineIntro"></p>
+            <p class="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E6C36A] bg-[#FFF8E1] p-4 text-sm font-semibold text-[#5D4300]" role="note">
+              <span data-icon="info" class="mt-0.5 h-5 w-5 shrink-0"></span>
+              <span data-i18n="vaccination.note"></span>
+            </p>
+            <button type="button" id="book-vaccination" class="btn-primary mt-5">
+              <span data-icon="calendar" class="h-5 w-5"></span>
+              <span data-i18n="ui.sections.maternity.bookVaccination"></span>
+            </button>
+          </div>
+          <div class="timeline">
+            <ol id="vaccine-timeline" class="space-y-4"></ol>
+            <p class="mt-4 pl-12 text-sm text-ink/70" data-i18n="vaccination.footnote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section id="why-us" class="bg-lavender py-14 sm:py-20" aria-labelledby="why-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="why-title" class="section-title" data-i18n="ui.sections.whyUs.title"></h2>
+          <p class="mt-3 text-ink/80 sm:text-lg" data-i18n="ui.sections.whyUs.intro"></p>
+        </header>
+        <!-- PLACEHOLDER: counter numbers in site.config.js → whyUs.counters -->
+        <div class="counter-panel mt-10" data-reveal>
+          <ul id="why-counters" class="grid gap-8 sm:grid-cols-3" role="list"></ul>
+        </div>
+        <ul id="why-features" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <!-- SAMPLE testimonials — replace with real patient feedback (with permission) in site.config.js -->
+    <section id="testimonials" class="py-14 sm:py-20" aria-labelledby="testimonials-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="testimonials-title" class="section-title" data-i18n="ui.sections.testimonials.title"></h2>
+        </header>
+        <div id="testimonials-carousel" class="relative mx-auto mt-8 max-w-3xl" role="region" aria-roledescription="carousel" aria-labelledby="testimonials-title" data-reveal>
+          <div class="carousel-track" data-track aria-live="off"></div>
+          <div class="mt-5 flex items-center justify-center gap-1 sm:gap-2" data-hide-fabs="phone">
+            <button type="button" class="carousel-btn" data-prev><span data-icon="chevronLeft" class="h-5 w-5"></span></button>
+            <div class="flex items-center" data-dots></div>
+            <button type="button" class="carousel-btn" data-next><span data-icon="chevronRight" class="h-5 w-5"></span></button>
+            <button type="button" class="carousel-btn ml-1 sm:ml-2" data-play></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="bg-lavender py-14 sm:py-20" aria-labelledby="faq-title">
+      <div class="container-site grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
+        <div data-reveal>
+          <span class="section-eyebrow ml-0" aria-hidden="true"></span>
+          <h2 id="faq-title" class="section-title" data-i18n="ui.sections.faq.title"></h2>
+          <div class="mt-6 hidden rounded-card bg-white p-5 shadow-soft lg:block">
+            <p class="font-semibold text-plum" data-i18n="ui.sections.faq.stillTitle"></p>
+            <p class="mt-1 text-sm text-ink/80" data-i18n="ui.sections.faq.stillText"></p>
+            <a data-link="call" class="btn-primary mt-4">
+              <span data-icon="phone" class="h-5 w-5"></span><span data-i18n="ui.buttons.callNow"></span>
+            </a>
+          </div>
+        </div>
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+    </section>
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="py-14 sm:py-20" aria-labelledby="contact-title">
+      <div class="container-site">
+        <header class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="section-eyebrow" aria-hidden="true"></span>
+          <h2 id="contact-title" class="section-title" data-i18n="ui.sections.contact.title"></h2>
+        </header>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+          <div class="flex flex-col gap-4" data-reveal>
+            <ul class="card space-y-5" role="list">
+              <li class="contact-row">
+                <span class="service-icon"><span data-icon="mapPin" class="h-6 w-6"></span></span>
+                <div>
+                  <p class="contact-label" data-i18n="ui.sections.contact.addressLabel"></p>
+                  <address class="not-italic leading-relaxed text-ink" data-i18n="hospital.address"></address>
+                </div>
+              </li>
+              <li class="contact-row">
+                <span class="service-icon"><span data-icon="phone" class="h-6 w-6"></span></span>
+                <div>
+                  <p class="contact-label" data-i18n="ui.sections.contact.phoneLabel"></p>
+                  <a data-link="call" class="contact-link" data-phone-display></a>
+                </div>
+              </li>
+              <li class="contact-row">
+                <span class="service-icon"><span data-icon="whatsapp" class="h-6 w-6"></span></span>
+                <div>
+                  <p class="contact-label" data-i18n="ui.sections.contact.whatsappLabel"></p>
+                  <a data-link="whatsapp" class="contact-link" data-phone-display></a>
+                </div>
+              </li>
+              <li class="contact-row">
+                <span class="service-icon"><span data-icon="clock" class="h-6 w-6"></span></span>
+                <div>
+                  <p class="contact-label" data-i18n="ui.sections.contact.hoursLabel"></p>
+                  <p class="font-semibold text-plum" data-i18n="hospital.hours.emergency"></p>
+                  <!-- PLACEHOLDER — CONFIRM: OPD timings (site.config.js → hospital.hours.opd) -->
+                  <p class="mt-0.5 text-ink/80" data-i18n="hospital.hours.opd"></p>
+                </div>
+              </li>
+            </ul>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <a data-link="maps" class="btn-primary">
+                <span data-icon="mapPin" class="h-5 w-5"></span><span data-i18n="ui.buttons.directions"></span>
+              </a>
+              <a data-link="call" class="btn border-2 border-brand bg-white text-brand hover:bg-blush">
+                <span data-icon="phone" class="h-5 w-5"></span><span data-i18n="ui.buttons.callNow"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Map: loaded only when it comes near the screen (saves data and keeps the page fast) -->
+          <div id="map-box" class="map-box" data-reveal>
+            <div class="map-facade" data-map-facade>
+              <span class="service-icon h-16 w-16"><span data-icon="mapPin" class="h-8 w-8"></span></span>
+              <button type="button" class="btn-light" data-map-load>
+                <span data-icon="mapPin" class="h-5 w-5"></span><span data-i18n="ui.sections.contact.loadMap"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER (deep purple, like the letterhead's bottom band) ===================== -->
+  <footer class="site-footer">
+    <div class="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr] lg:py-16">
+      <div>
+        <a href="#home" class="inline-flex items-center gap-3">
+          <img src="assets/img/logo-placeholder.svg" alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full bg-white p-0.5">
+          <span class="text-lg font-bold leading-tight text-white" data-i18n="hospital.name"></span>
+        </a>
+        <p class="mt-3 font-marathi text-lg font-semibold text-blush" lang="sa" data-i18n="hospital.tagline.sanskrit"></p>
+        <p class="mt-1 text-sm text-white/80" data-i18n="hospital.tagline"></p>
+        <p class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-sm font-semibold text-plum">
+          <span data-icon="clock" class="h-4 w-4"></span>
+          <span lang="mr" data-i18n="ui.badge24h.mr"></span> · <span lang="en" data-i18n="ui.badge24h.en"></span>
+        </p>
+      </div>
+
+      <nav data-i18n-attr="aria-label:ui.footer.quickLinks">
+        <h2 class="footer-heading" data-i18n="ui.footer.quickLinks"></h2>
+        <ul id="footer-links" class="mt-3 space-y-1" role="list"></ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading" data-i18n="ui.footer.contact"></h2>
+        <address class="mt-3 space-y-3 not-italic text-white/90">
+          <p class="flex items-start gap-2.5"><span data-icon="mapPin" class="mt-0.5 h-5 w-5 shrink-0 text-blush"></span><span data-i18n="hospital.address"></span></p>
+          <p><a data-link="call" class="footer-link"><span data-icon="phone" class="h-5 w-5 shrink-0 text-blush"></span><span data-phone-display></span></a></p>
+          <p><a data-link="whatsapp" class="footer-link"><span data-icon="whatsapp" class="h-5 w-5 shrink-0 text-blush"></span><span data-i18n="ui.buttons.whatsapp"></span></a></p>
+        </address>
+        <h2 class="footer-heading mt-6" data-i18n="ui.footer.follow"></h2>
+        <!-- PLACEHOLDER: social links in site.config.js → hospital.social (empty = shown as "coming soon") -->
+        <ul id="footer-social" class="mt-3 flex gap-2" role="list"></ul>
+      </div>
+    </div>
+
+    <!-- PCPNDT notice (legal requirement — shown in both languages).
+         data-hide-fabs: the floating buttons step aside so they never cover it. -->
+    <div data-hide-fabs>
+    <div class="border-t border-white/15">
+      <div class="container-site py-5 text-center text-sm font-semibold text-white">
+        <p class="inline-flex items-start gap-2 text-left sm:items-center">
+          <span data-icon="shield" class="mt-0.5 h-5 w-5 shrink-0 text-blush sm:mt-0"></span>
+          <span>
+            <span lang="en" data-i18n="legal.pcpndt.en"></span>
+            <span lang="mr" class="block font-marathi sm:inline sm:pl-1" data-i18n="legal.pcpndt.mr"></span>
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 bg-black/15">
+      <div class="container-site flex flex-col gap-1 py-5 text-center text-xs text-white/75 sm:flex-row sm:justify-between sm:text-sm lg:pr-24">
+        <p data-i18n="ui.footer.copyright"></p>
+        <p data-i18n="ui.footer.credit"></p>
+      </div>
+    </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SERVICE DETAILS POPUP ===================== -->
+  <dialog id="service-modal" class="modal" aria-labelledby="service-modal-title">
+    <div class="modal-sheet" data-modal-sheet tabindex="-1">
+      <div class="modal-handle-area" data-swipe-handle aria-hidden="true"><span class="modal-handle"></span></div>
+      <button type="button" class="icon-btn absolute right-3 top-3 z-10 bg-lavender text-plum hover:bg-blush sm:top-4" data-modal-close data-i18n-attr="aria-label:ui.buttons.close">
+        <span data-icon="close" class="h-5 w-5"></span>
+      </button>
+      <div class="modal-body" data-modal-body></div>
+    </div>
+  </dialog>
+
+  <!-- ===================== FLOATING BUTTONS ===================== -->
+  <!-- Bottom-right; the chat launcher sits bottom-left (above) -->
+  <!-- ===================== SNEHA ASSISTANT (chat) — js/chat-widget.js ===================== -->
+  <button type="button" id="chat-launcher" class="chat-launcher" aria-controls="chat-panel" aria-expanded="false"
+          data-i18n-attr="aria-label:chatbot.launcherAria">
+    <span class="chat-launcher-avatar" aria-hidden="true">
+      <img src="assets/img/logo-placeholder.svg" alt="" width="44" height="44" class="h-11 w-11">
+      <span class="chat-online-dot"></span>
+    </span>
+    <span class="chat-launcher-label" data-i18n="chatbot.launcherLabel" aria-hidden="true"></span>
+  </button>
+
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-title" data-open="false" tabindex="-1">
+    <header class="chat-header">
+      <img src="assets/img/logo-placeholder.svg" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5">
+      <div class="min-w-0 flex-1">
+        <h2 id="chat-title" class="truncate text-base font-bold leading-tight" data-i18n="chatbot.name"></h2>
+        <p class="flex items-center gap-1.5 text-xs text-white/85">
+          <span class="h-2 w-2 rounded-full bg-leaf" aria-hidden="true"></span><span data-i18n="chatbot.online"></span>
+        </p>
+      </div>
+      <button type="button" class="chat-icon-btn" data-chat-clear data-i18n-attr="aria-label:chatbot.clear;title:chatbot.clear">
+        <span data-icon="refresh" class="h-5 w-5"></span>
+      </button>
+      <button type="button" class="chat-icon-btn" data-chat-close data-i18n-attr="aria-label:chatbot.close;title:chatbot.close">
+        <span data-icon="close" class="h-6 w-6"></span>
+      </button>
+    </header>
+
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite" data-i18n-attr="aria-label:chatbot.messagesLabel"></div>
+    <div id="chat-chips" class="chat-chips" role="group" data-i18n-attr="aria-label:chatbot.quickRepliesLabel"></div>
+
+    <form id="chat-form" class="chat-form" novalidate>
+      <label for="chat-input" class="sr-only" data-i18n="chatbot.inputPlaceholder"></label>
+      <textarea id="chat-input" rows="1" class="chat-input" autocomplete="off" enterkeyhint="send"
+                data-i18n-attr="placeholder:chatbot.inputPlaceholder"></textarea>
+      <button type="submit" class="chat-send" data-i18n-attr="aria-label:chatbot.send;title:chatbot.send">
+        <span data-icon="send" class="h-5 w-5"></span>
+      </button>
+    </form>
+    <p class="chat-disclaimer" data-i18n="chatbot.disclaimer"></p>
+  </section>
+
+  <div id="fab-stack" class="fab-stack">
+    <button type="button" id="back-to-top" class="back-to-top" data-i18n-attr="aria-label:ui.buttons.backToTop">
+      <span data-icon="arrowUp" class="h-5 w-5"></span>
+    </button>
+    <a data-link="whatsapp" class="fab fab-pulse bg-leaf-dark" style="--pulse: 74 122 28" data-i18n-attr="aria-label:ui.buttons.whatsapp">
+      <span data-icon="whatsapp" class="h-7 w-7"></span>
+    </a>
+    <a data-link="call" class="fab fab-pulse bg-brand" data-i18n-attr="aria-label:ui.buttons.callNow">
+      <span data-icon="phone" class="h-6 w-6"></span>
+    </a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,719 @@
+/*
+ * Source stylesheet. Tailwind turns this into css/styles.css.
+ * Do not edit styles.css by hand — it is regenerated on every build.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  /* Marathi: swap to Noto Sans Devanagari and give it a little more line height */
+  html[lang='mr'] body {
+    @apply font-marathi;
+    line-height: 1.7;
+  }
+
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid #a3185a;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* …in white on the coloured hero and the red emergency strip */
+  .hero :focus-visible,
+  #emergency-strip :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Anchor targets leave room for the sticky header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Returning visitor in the other language: hide the words written in by the
+     build until they are switched (shown anyway after 3 s if scripts fail). */
+  .i18n-wait [data-i18n] {
+    visibility: hidden;
+    animation: i18n-show 0s 3s forwards;
+  }
+  @keyframes i18n-show {
+    to {
+      visibility: visible;
+    }
+  }
+
+  /* Faster loading on phones: the browser skips laying out sections until
+     they come near the screen (it remembers their real size afterwards). */
+  main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons — every button is at least 44px tall (tap-target rule) */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white shadow-soft hover:bg-brand-dark;
+  }
+  .btn-light {
+    @apply btn bg-white text-brand shadow-soft hover:bg-blush;
+  }
+  .btn-whatsapp {
+    @apply btn bg-leaf-dark text-white shadow-soft hover:brightness-110;
+  }
+  .btn-emergency {
+    @apply btn bg-emergency text-white shadow-soft hover:bg-emergency-dark;
+  }
+
+  .card {
+    @apply rounded-card bg-white p-6 shadow-soft;
+  }
+
+  .badge-24h {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-sm font-semibold text-plum;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    @apply sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow duration-300;
+  }
+  .site-header.is-scrolled {
+    @apply shadow-soft;
+  }
+  .nav-link {
+    @apply relative inline-flex min-h-[44px] items-center rounded-full px-3 font-medium text-plum transition-colors hover:bg-blush hover:text-brand;
+  }
+  .nav-link[aria-current='true'] {
+    @apply bg-blush text-brand;
+  }
+  .nav-link-drawer {
+    @apply flex min-h-[48px] items-center rounded-xl px-4 text-lg font-medium text-plum hover:bg-blush hover:text-brand;
+  }
+  .nav-link-drawer[aria-current='true'] {
+    @apply bg-blush text-brand;
+  }
+
+  /* Language toggle (segmented) */
+  .lang-toggle {
+    @apply inline-flex rounded-full bg-lavender p-0.5;
+  }
+  .lang-toggle button {
+    @apply min-h-[44px] min-w-[44px] rounded-full px-3 text-sm font-semibold text-plum;
+  }
+  .lang-toggle button[aria-pressed='true'] {
+    @apply bg-brand text-white shadow-sm;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors;
+  }
+
+  /* ---------- Mobile drawer ---------- */
+  .drawer {
+    @apply fixed inset-0 z-50;
+    visibility: hidden;
+    transition: visibility 0s linear 300ms;
+  }
+  .drawer[data-open='true'] {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .drawer-overlay {
+    @apply absolute inset-0 bg-plum/50 opacity-0 transition-opacity duration-300;
+  }
+  .drawer[data-open='true'] .drawer-overlay {
+    @apply opacity-100;
+  }
+  .drawer-panel {
+    @apply absolute inset-y-0 right-0 flex w-[86%] max-w-sm translate-x-full flex-col overflow-y-auto bg-white shadow-2xl transition-transform duration-300 ease-out;
+  }
+  .drawer[data-open='true'] .drawer-panel {
+    @apply translate-x-0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, #a3185a 0%, #8c1450 45%, #5e1a55 100%);
+  }
+  .hero-watermark {
+    @apply pointer-events-none absolute select-none opacity-[0.07];
+  }
+
+  /* ---------- Floating buttons ---------- */
+  .fab-stack {
+    @apply fixed z-30 flex flex-col items-center gap-3 transition-all duration-300;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  /* Hidden while the hero's own buttons are on screen (phones) or while typing in a form */
+  .fab-stack.is-hidden-hero,
+  .fab-stack.is-hidden-input {
+    @apply pointer-events-none invisible translate-y-3 opacity-0;
+  }
+  .fab {
+    @apply relative inline-flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lift transition-transform duration-200 hover:scale-105;
+  }
+  .fab-pulse::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    animation: fab-pulse 1.8s ease-out 0.6s 3;
+  }
+  .back-to-top {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand shadow-soft ring-1 ring-brand/15 transition-all duration-300 hover:bg-blush;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* ---------- Sneha Assistant (chat) ---------- */
+  .chat-launcher {
+    @apply fixed z-30 inline-flex h-14 items-center gap-2 rounded-full bg-white pl-1.5 pr-4 shadow-lift ring-1 ring-brand/15 transition-all duration-300 hover:-translate-y-0.5;
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .chat-launcher.is-hidden-hero,
+  .chat-launcher.is-hidden-input,
+  html.chat-open .chat-launcher {
+    @apply pointer-events-none invisible translate-y-3 opacity-0;
+  }
+  .chat-launcher-avatar {
+    @apply relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-white;
+  }
+  .chat-online-dot {
+    @apply absolute bottom-0 right-0 h-3 w-3 rounded-full bg-leaf ring-2 ring-white;
+  }
+  .chat-launcher-label {
+    @apply font-semibold text-brand;
+  }
+
+  /* Phones: full screen. From 640px: a panel in the bottom-left corner. */
+  .chat-panel {
+    @apply fixed inset-0 z-50 flex flex-col overflow-hidden bg-white outline-none;
+    height: 100vh;
+    height: 100dvh;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.25s ease-out,
+      visibility 0s linear 0.25s;
+  }
+  .chat-panel[data-open='true'] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  @media (min-width: 640px) {
+    .chat-panel {
+      @apply rounded-3xl shadow-2xl ring-1 ring-plum/10;
+      inset: auto;
+      left: max(1rem, env(safe-area-inset-left));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      width: 380px;
+      height: min(640px, calc(100dvh - 2rem));
+      transform-origin: bottom left;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+  .chat-header {
+    @apply flex shrink-0 items-center gap-3 px-4 pb-3 text-white;
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    background: linear-gradient(135deg, #a3185a 0%, #8c1450 55%, #5e1a55 100%);
+  }
+  .chat-icon-btn {
+    @apply icon-btn text-white hover:bg-white/15;
+  }
+  .chat-icon-btn:focus-visible {
+    outline-color: #fff;
+  }
+  .chat-log {
+    @apply flex-1 space-y-3 overflow-y-auto overscroll-contain bg-lavender/50 px-3 py-4 sm:px-4;
+  }
+  .chat-row {
+    @apply flex items-end gap-2;
+  }
+  .chat-row-user {
+    @apply justify-end;
+  }
+  .chat-avatar {
+    @apply h-8 w-8 shrink-0 rounded-full bg-white p-0.5 shadow-sm;
+  }
+  .chat-msg {
+    @apply flex min-w-0 max-w-[85%] flex-col;
+  }
+  .chat-row-user .chat-msg {
+    @apply items-end;
+  }
+  .chat-bubble {
+    @apply whitespace-pre-line break-words rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed;
+  }
+  .chat-bubble-bot {
+    @apply rounded-bl-md bg-white text-ink shadow-sm;
+  }
+  .chat-bubble-user {
+    @apply rounded-br-md bg-brand text-white;
+  }
+  .chat-time {
+    @apply mt-1 px-1 text-[11px] text-ink/55;
+  }
+  .chat-actions {
+    @apply mt-2 flex flex-wrap gap-2;
+  }
+  .chat-action {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-semibold shadow-sm transition;
+  }
+  .chat-action-call {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .chat-action-wa {
+    @apply bg-leaf-dark text-white hover:brightness-110;
+  }
+  .chat-action-light {
+    @apply bg-white text-brand ring-1 ring-brand/25 hover:bg-blush;
+  }
+  .chat-emergency {
+    @apply w-full rounded-2xl bg-emergency p-4 text-white shadow-lift;
+  }
+  .chat-emergency-call {
+    @apply mt-3 flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full bg-white px-5 py-2 text-lg font-bold text-emergency transition hover:bg-blush;
+  }
+  .chat-emergency-call:focus-visible {
+    outline-color: #fff;
+  }
+  .chat-system {
+    @apply text-center text-xs text-ink/55;
+  }
+  .chat-typing {
+    @apply inline-flex items-center gap-1 py-1.5;
+  }
+  .chat-typing > span[aria-hidden] {
+    @apply h-2 w-2 rounded-full bg-brand/60;
+    animation: chat-dot 1.2s ease-in-out infinite;
+  }
+  .chat-typing > span[aria-hidden]:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .chat-typing > span[aria-hidden]:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .chat-chips {
+    @apply flex shrink-0 gap-2 overflow-x-auto border-t border-plum/10 bg-white px-3 py-2.5;
+    scrollbar-width: none;
+    /* soft fade on the right hints that the row scrolls sideways */
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .chat-chips.at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .chat-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chat-chips:empty {
+    display: none;
+  }
+  .chat-chip {
+    @apply inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border border-brand/30 bg-blush/50 px-4 text-sm font-medium text-brand transition hover:bg-blush;
+  }
+  .chat-form {
+    @apply flex shrink-0 items-end gap-2 border-t border-plum/10 bg-white px-3 pt-2.5;
+  }
+  .chat-input {
+    @apply max-h-32 min-h-[44px] flex-1 resize-none rounded-2xl border border-plum/15 bg-lavender/40 px-4 py-2.5 text-base leading-6 text-ink placeholder:text-ink/50 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40;
+  }
+  .chat-send {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:bg-brand-dark disabled:opacity-50;
+  }
+  .chat-disclaimer {
+    @apply shrink-0 bg-white px-4 pt-1.5 text-center text-xs text-ink/60;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Section headings ---------- */
+  .section-title {
+    @apply text-2xl font-bold text-plum sm:text-3xl lg:text-4xl;
+  }
+  /* small decorative line above section titles */
+  .section-eyebrow {
+    @apply mx-auto mb-3 block h-1.5 w-14 rounded-full bg-gradient-to-r from-brand to-[#C2477F];
+  }
+
+  /* ---------- Services ---------- */
+  .services-bg {
+    background: linear-gradient(170deg, #f3e5f5 0%, #f8e9f3 45%, #fce4ec 100%);
+  }
+  .service-card {
+    @apply flex h-full w-full items-start gap-3.5 rounded-card bg-white p-4 text-left shadow-soft ring-1 ring-brand/5 transition duration-300 ease-out sm:gap-4 sm:p-5;
+  }
+  .service-card:hover {
+    @apply -translate-y-1 shadow-lift ring-brand/20;
+  }
+  .service-card:active {
+    @apply translate-y-0 scale-[0.98];
+  }
+  .service-icon {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blush text-brand transition-colors duration-300;
+  }
+  .service-card:hover .service-icon {
+    @apply bg-brand text-white;
+  }
+
+  /* PCPNDT legal notice */
+  .legal-note {
+    @apply mt-5 flex gap-3 rounded-2xl border-l-4 border-emergency bg-[#FDECEC] p-4 text-sm font-semibold leading-relaxed text-emergency-dark;
+  }
+
+  /* ---------- Doctors (like the doctor blocks on the letterhead) ---------- */
+  .doctor-card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft ring-1 ring-brand/10 transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+  .doctor-card-band {
+    @apply h-20 lg:h-16;
+    background: linear-gradient(120deg, #a3185a 0%, #8c1450 55%, #5e1a55 100%);
+  }
+  .doctor-photo {
+    @apply -mt-14 h-28 w-28 shrink-0 rounded-full bg-lavender object-cover ring-4 ring-white lg:-mt-10;
+  }
+
+  /* ---------- Booking form ---------- */
+  .book-bg {
+    background: linear-gradient(180deg, #fce4ec 0%, #fdf0f5 60%, #ffffff 100%);
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-plum;
+  }
+  /* text-base (16px) stops phones from zooming in when a field is tapped */
+  .field-input {
+    @apply block min-h-[48px] w-full rounded-xl border border-plum/20 bg-white px-4 py-2.5 text-base text-ink transition placeholder:text-ink/45 hover:border-plum/40 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/30;
+  }
+  .field-input[aria-invalid='true'] {
+    @apply border-emergency bg-[#FFF7F7] focus:ring-emergency/15;
+  }
+  .field-select {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B1F4A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.85rem center;
+    background-size: 1.1rem;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-emergency-dark;
+  }
+  .field-flash {
+    animation: field-flash 1.4s ease-out;
+    border-radius: 0.9rem;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast-region {
+    @apply pointer-events-none fixed inset-x-0 top-20 z-[60] flex justify-center px-4;
+  }
+  .toast {
+    @apply pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl bg-white px-4 py-3 text-plum shadow-lift ring-1 ring-plum/10;
+    animation: toast-in 0.3s ease-out;
+  }
+  .toast-success {
+    @apply border-l-4 border-leaf-dark;
+  }
+  .toast-success svg:first-child {
+    @apply text-leaf-dark;
+  }
+  .toast.is-leaving {
+    @apply opacity-0 transition-opacity duration-200;
+  }
+
+  /* ---------- Feature cards (maternity highlights, why choose us) ---------- */
+  .feature-card {
+    @apply rounded-card bg-white p-6 shadow-soft ring-1 ring-brand/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  /* ---------- Vaccination timeline ---------- */
+  .timeline {
+    @apply relative;
+    --progress: 0;
+  }
+  /* the grey rail and the magenta line that fills as you scroll */
+  .timeline::before,
+  .timeline::after {
+    content: '';
+    @apply absolute left-[15px] top-3 w-1 rounded-full;
+    bottom: 2.5rem;
+  }
+  .timeline::before {
+    @apply bg-brand/15;
+  }
+  .timeline::after {
+    @apply bg-gradient-to-b from-brand to-[#C2477F];
+    transform-origin: top;
+    transform: scaleY(var(--progress));
+  }
+  .timeline-item {
+    @apply relative pl-12;
+  }
+  .timeline-dot {
+    @apply absolute left-[7px] top-5 z-10 h-5 w-5 rounded-full border-4 border-white bg-brand shadow-soft;
+  }
+  .timeline-card {
+    @apply rounded-2xl bg-white p-4 shadow-soft ring-1 ring-brand/10 sm:p-5;
+  }
+
+  /* ---------- Counters ---------- */
+  .counter-panel {
+    @apply rounded-card px-6 py-8 text-white shadow-lift sm:py-10;
+    background: linear-gradient(120deg, #a3185a 0%, #8c1450 50%, #5e1a55 100%);
+  }
+
+  /* ---------- Testimonials carousel ---------- */
+  .carousel-track {
+    @apply relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain;
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-slide {
+    @apply w-full shrink-0 snap-center px-1 py-2;
+  }
+  .testimonial-card {
+    @apply flex h-full flex-col items-center rounded-card bg-gradient-to-br from-white to-blush p-6 text-center shadow-soft ring-1 ring-brand/10 sm:p-10;
+  }
+  .carousel-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-soft ring-1 ring-brand/15 transition-colors hover:bg-blush;
+  }
+  .carousel-dot {
+    @apply inline-flex h-11 w-11 items-center justify-center;
+  }
+  .carousel-dot span {
+    @apply block h-2.5 w-2.5 rounded-full bg-brand/25 transition-all duration-300;
+  }
+  .carousel-dot[aria-current='true'] span {
+    @apply w-6 bg-brand;
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  .faq-item {
+    @apply overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-brand/5;
+  }
+  .faq-question {
+    @apply flex min-h-[56px] w-full items-center gap-4 px-5 py-4 text-left font-semibold text-plum transition-colors hover:bg-blush/60 sm:px-6;
+  }
+  .faq-icon {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush text-brand transition-transform duration-300;
+  }
+  .faq-question[aria-expanded='true'] .faq-icon {
+    @apply rotate-45 bg-brand text-white;
+  }
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .faq-panel[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-row {
+    @apply flex items-start gap-4;
+  }
+  .contact-label {
+    @apply text-sm font-semibold uppercase tracking-wide text-brand;
+  }
+  .contact-link {
+    @apply inline-flex min-h-[44px] items-center text-lg font-semibold text-plum underline-offset-4 hover:text-brand hover:underline;
+  }
+  .map-box {
+    @apply relative min-h-[320px] overflow-hidden rounded-card bg-lavender shadow-soft ring-1 ring-brand/10 sm:min-h-[400px];
+  }
+  .map-facade {
+    @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6;
+    background:
+      radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.7), transparent 60%),
+      repeating-linear-gradient(45deg, #f3e5f5 0 18px, #f8ecf7 18px 36px);
+  }
+
+  /* ---------- Footer (deep purple, like the letterhead's bottom band) ---------- */
+  .site-footer {
+    @apply bg-plum text-white;
+  }
+  .footer-heading {
+    @apply text-sm font-bold uppercase tracking-wider text-blush;
+  }
+  .footer-link {
+    @apply inline-flex min-h-[40px] items-center gap-2 text-white/90 underline-offset-4 hover:text-white hover:underline;
+  }
+  .social-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors hover:bg-white/20;
+  }
+  .site-footer :focus-visible {
+    outline-color: #fce4ec;
+  }
+
+  /* ---------- Modal (native <dialog>) ---------- */
+  .modal {
+    @apply fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0;
+  }
+  .modal[open] {
+    @apply flex items-end justify-center sm:items-center sm:p-6;
+  }
+  .modal::backdrop {
+    background: rgb(59 31 74 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+  .modal-sheet {
+    @apply relative flex max-h-[88vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl outline-none sm:max-w-xl sm:rounded-3xl;
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: transform 0.2s ease-in;
+    animation: sheet-up 0.3s ease-out;
+  }
+  .modal.is-closing .modal-sheet {
+    animation: sheet-down 0.2s ease-in forwards;
+  }
+  .modal-handle-area {
+    @apply flex h-7 shrink-0 cursor-grab items-center justify-center sm:hidden;
+    touch-action: none;
+  }
+  .modal-handle {
+    @apply h-1.5 w-12 rounded-full bg-plum/20;
+  }
+  .modal-body {
+    @apply overflow-y-auto overscroll-contain px-5 pb-6 pt-1 sm:p-8;
+  }
+}
+
+/* page behind an open modal should not scroll */
+html.modal-open {
+  overflow: hidden;
+}
+
+@keyframes field-flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 6px rgb(163 24 90 / 0.18);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgb(163 24 90 / 0);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 640px) {
+  .modal-sheet {
+    animation-name: pop-in;
+  }
+  .modal.is-closing .modal-sheet {
+    animation-name: pop-out;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+/* Phones: the chat is full screen, so the page behind must not scroll */
+@media (max-width: 639px) {
+  html.chat-open,
+  html.chat-open body {
+    overflow: hidden;
+  }
+}
+
+/* --pulse is the ring colour as "R G B" (set per button) */
+@keyframes fab-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--pulse, 163 24 90) / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgb(var(--pulse, 163 24 90) / 0);
+  }
+}
+
+/* Scroll reveal (only when JS is running, so content is never hidden without it) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

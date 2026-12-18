@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="logo-title">
+  <!-- PLACEHOLDER: temporary logo drawn in the spirit of the letterhead logo
+       (mother and child in a circle, stethoscope, red cross, "सर्वे सन्तु निरामया:").
+       Replace this file with the ORIGINAL logo from the hospital (SVG or high-resolution PNG).
+       Note: the Marathi text is set in a straight ribbon because Devanagari breaks
+       when it is bent along a curve in SVG. -->
+  <title id="logo-title">Sneha Hospital &amp; Maternity Home logo</title>
+
+  <!-- Ring -->
+  <circle cx="100" cy="100" r="98" fill="#A3185A"/>
+  <circle cx="100" cy="100" r="86" fill="#FCE4EC"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+
+  <!-- Stethoscope (behind the figures) -->
+  <g fill="none" stroke="#3B1F4A" stroke-linecap="round" stroke-width="4.5">
+    <path d="M58 46 C 40 74, 38 110, 56 132 C 74 152, 116 150, 140 126"/>
+    <path d="M58 46 l -7 -4 M58 46 l 6 -6"/>
+  </g>
+  <circle cx="146" cy="120" r="10" fill="#3B1F4A"/>
+  <circle cx="146" cy="120" r="4.5" fill="#FCE4EC"/>
+
+  <!-- Mother -->
+  <circle cx="98" cy="54" r="14" fill="#A3185A"/>
+  <path d="M72 146 C 68 114, 72 84, 98 72 C 120 76, 130 96, 130 118 C 130 132, 126 142, 122 146 Z" fill="#A3185A"/>
+  <path d="M91 73 C 83 90, 81 114, 83 142" fill="none" stroke="#C2477F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Baby cradled in the mother's arms -->
+  <ellipse cx="104" cy="106" rx="23" ry="11.5" transform="rotate(-16 104 106)" fill="#FFFFFF"/>
+  <circle cx="85" cy="109" r="9" fill="#F3E5F5" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M78 120 C 96 129, 118 122, 128 104" fill="none" stroke="#7E1145" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Red cross -->
+  <circle cx="146" cy="60" r="16" fill="#FFFFFF"/>
+  <rect x="142.5" y="49" width="7" height="22" rx="1.5" fill="#D32F2F"/>
+  <rect x="135" y="56.5" width="22" height="7" rx="1.5" fill="#D32F2F"/>
+
+  <!-- Tagline ribbon -->
+  <rect x="34" y="144" width="132" height="30" rx="15" fill="#A3185A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="100" y="165" text-anchor="middle" fill="#FFFFFF"
+        font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif" font-size="15" font-weight="700">सर्वे सन्तु निरामया:</text>
+</svg>
